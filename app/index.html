@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<style id="tela-firme">html{height:100%;overflow:hidden;overscroll-behavior:auto!important}body{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}</style><script id="tela-firme-guarda">(function(){var K="tela-firme:desligada";function desligar(){var s=document.getElementById("tela-firme");if(s)s.remove();var n=document.createElement("style");n.textContent="html,body,*{overscroll-behavior:auto!important}";(document.head||document.documentElement).appendChild(n);}try{if(localStorage.getItem(K)==="1"){desligar();return;}}catch(e){}var y0=0,el=null,p0=0,falhas=0;function rol(n){for(;n&&n.nodeType===1;n=n.parentElement){var c=getComputedStyle(n);if(/(auto|scroll)/.test(c.overflowY)&&n.scrollHeight>n.clientHeight+2)return n;}return null;}addEventListener("touchstart",function(e){if(e.touches.length!==1){el=null;return;}y0=e.touches[0].clientY;el=rol(e.target);p0=el?el.scrollTop:0;},{passive:true,capture:true});addEventListener("touchend",function(e){if(!el)return;var dy=e.changedTouches[0].clientY-y0;if(Math.abs(dy)<60)return;var a=el,pp=p0,max=a.scrollHeight-a.clientHeight,podia=dy<0?pp<max-2:pp>2;if(!podia)return;setTimeout(function(){if(Math.abs(a.scrollTop-pp)<1){falhas++;if(falhas>=2){try{localStorage.setItem(K,"1")}catch(x){}desligar();}}else falhas=0;},300);},{passive:true,capture:true});})();</script>
+
+<title>Mini SK</title>
+<link rel="stylesheet" href="css/app.css">
+  <!-- PWA:inicio (gerado pelo Mini SK — pode refazer no painel 📱 PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00ffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mini SK">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      addEventListener('load', function () { navigator.serviceWorker.register('service-worker.js').catch(function (e) { console.warn('Service worker:', e); }); });
+    }
+  </script>
+  <!-- PWA:fim -->
+</head>
+<body>
+  <header id="top">
+    <button class="icon-btn" id="btn-tree" title="Arquivos (Ctrl+B)" aria-label="Mostrar ou esconder arquivos">☰</button>
+    <button class="proj-name" id="proj-name" title="Trocar de projeto">Mini SK</button>
+    <span class="versao-chip" id="versao-chip" title="Versão do Mini SK">v11/12-B</span>
+    <span class="save-ind" id="save-ind" aria-live="polite"></span>
+    <button class="icon-btn rolar" id="top-esq" title="Ver os botões da esquerda" aria-label="Rolar para a esquerda">◀</button>
+    <nav class="top-tools" aria-label="Painéis">
+      <button class="icon-btn" data-open="cofre" title="Cofre: chaves e banco" aria-label="Cofre">🔐<span class="lbl">Cofre</span></button>
+      <button class="icon-btn" data-open="tudo" title="Tudo num lugar: destravar, montar, juntar, dividir, simular, servir, backup…" aria-label="Tudo num lugar" style="outline:2px solid #16a34a;outline-offset:-2px">🧰<span class="lbl">Tudo</span></button>
+      <button class="icon-btn" data-open="search" title="Buscar no projeto (Ctrl+Shift+F)" aria-label="Buscar">🔍<span class="lbl">Buscar</span></button>
+      <button class="icon-btn" data-open="ai" title="IA (Ctrl+J)" aria-label="IA">🤖<span class="lbl">IA</span></button>
+      <button class="icon-btn" data-open="term" title="Terminal: comandos que mexem na árvore, npm search" aria-label="Terminal">⌨️<span class="lbl">Terminal</span></button>
+      <button class="icon-btn" data-open="node" title="Node de verdade (WebContainer): npm install, node, npm run dev" aria-label="Node">⚡<span class="lbl">Node</span></button>
+      <button class="icon-btn" data-open="termux" title="Terminal do Termux (Linux do celular) — funciona no PWA e no APK" aria-label="Termux">📱<span class="lbl">Termux</span></button>
+      <button class="icon-btn" id="abrir-nav" title="Navegador: abre qualquer site aqui dentro" aria-label="Navegador">🌐<span class="lbl">Navegador</span></button>
+      <button class="icon-btn" data-open="links" title="Meus Links: guardar endereços dos seus PWAs e sites; colar conversas" aria-label="Links">🔗<span class="lbl">Links</span></button>
+      <button class="icon-btn" data-open="play" title="Playground: testar HTML, React e Python ao lado" aria-label="Playground">▶️<span class="lbl">Play</span></button>
+      <button class="icon-btn" data-open="cp" title="Checkpoints (voltar)" aria-label="Checkpoints">📸<span class="lbl">Voltar</span></button>
+      <button class="icon-btn" data-open="pub" title="Publicar: site/PWA, APK, .exe — e a lista das suas publicações (não some)" aria-label="Publicar">🚀<span class="lbl">Publicar</span></button>
+      <button class="icon-btn" data-open="gh" title="GitHub" aria-label="GitHub">🐙<span class="lbl">GitHub</span></button>
+      <button class="icon-btn" data-open="ft" title="Fatiador: dividir arquivo grande em blocos com índice" aria-label="Fatiador">✂️<span class="lbl">Fatiar</span></button>
+      <button class="icon-btn" id="btn-labv" title="Tocar e mudar: toque em cima de qualquer coisa do seu app e mude ali mesmo (cor, tamanho, texto, esconder) — sem procurar código" aria-label="Tocar e mudar">🎯<span class="lbl">Tocar e mudar</span></button>
+      <button class="icon-btn" id="btn-banco" title="Banco de Dados (Neon): ver tabelas, criar tabela, acrescentar campo, baixar tudo — para os seus projetos com banco" aria-label="Banco de Dados">🗄<span class="lbl">Banco</span></button>
+      <button class="icon-btn" data-open="api" title="Testar a API (servidor) do projeto" aria-label="Testar API">🧪<span class="lbl">API</span></button>
+      <button class="icon-btn" data-open="apk" title="Gerar APK (Android) pelo GitHub" aria-label="APK">📦<span class="lbl">APK</span></button>
+      <button class="icon-btn" data-open="prep" title="Preparar o projeto: analisa, tira a Replit, cria os arquivos que faltam" aria-label="Preparar">🏗️<span class="lbl">Preparar</span></button>
+      <button class="icon-btn" data-open="eas" title="APK de app Expo pela nuvem do Expo (EAS), com os dois tokens" aria-label="EAS">☁️<span class="lbl">EAS</span></button>
+      <button class="icon-btn" data-open="inv" title="Inventário: o que cada código faz, versões repetidas, o que aproveitar" aria-label="Inventário">📚<span class="lbl">Inventário</span></button>
+      <button class="icon-btn" data-open="mz" title="Modularizar: dividir sem quebrar, conferir, testar no servidor e juntar de volta" aria-label="Modularizar">🧩<span class="lbl">Modularizar</span></button>
+      <button class="icon-btn" data-open="fx" title="Faxina: antes de importar um projeto grande, separa o lixo (node_modules, .git…), acha os segredos e mostra o histórico de mudanças" aria-label="Faxina">🧹<span class="lbl">Faxina</span></button>
+      <button class="icon-btn" data-open="pcfx" title="Faxina do aparelho: olhar o que ocupa espaço, limpar (Quarentena), copiar para o HD externo, backup .zip, programas de carona e relatório para a IA" aria-label="Faxina do aparelho">🖥️<span class="lbl">Faxina PC</span></button>
+      <button class="icon-btn" data-open="ro" title="Mapa de Rotas: compara o que a tela pede, o que o servidor tem e o que o manual diz; troca nomes errados e cria o plano B" aria-label="Rotas">🧭<span class="lbl">Rotas</span></button>
+      <button class="icon-btn" data-open="bug" title="Caça-Bug: acha os defeitos do projeto, junta os erros ao vivo e compara com quando funcionava" aria-label="Caça-Bug">🔬<span class="lbl">Caça-Bug</span></button>
+      <button class="icon-btn" data-open="rx" title="Raio-X: dependências, plano, pacote para a IA, montar de texto" aria-label="Raio-X">🧬<span class="lbl">Raio-X</span></button>
+      <button class="icon-btn" data-open="pwa" title="Ícones, instalar como app e Hub" aria-label="PWA">📱<span class="lbl">PWA</span></button>
+      <button class="icon-btn" data-open="cfg" title="Configuração: cofre de chaves" aria-label="Configuração">⚙️<span class="lbl">Config</span></button>
+      <button class="icon-btn" data-open="imp" title="Importar tudo: memória, backup, projeto .zip, conversas do ChatGPT/Claude — e picotar" aria-label="Importar">📥<span class="lbl">Importar</span></button>
+      <button class="icon-btn" data-open="proj" title="Projetos e configurações" aria-label="Projetos">🗂<span class="lbl">Projetos</span></button>
+    </nav>
+    <button class="icon-btn rolar" id="top-dir" title="Ver mais botões" aria-label="Rolar para a direita">▶</button>
+  </header>
+
+  <div id="main">
+    <aside id="tree-panel" aria-label="Arquivos"></aside>
+    <section id="center">
+      <div id="editor-area"></div>
+      <section id="preview-panel" aria-label="Preview"></section>
+    </section>
+    <aside id="side" aria-label="Painel">
+      <div class="panel-head"><b id="side-title"></b><button class="icon-btn" id="side-close" aria-label="Fechar painel" title="Fechar">✕</button></div>
+      <div id="side-body"></div>
+    </aside>
+    <div id="backdrop"></div>
+  </div>
+
+  <noscript><p style="padding:20px;color:#fff">O Mini SK precisa de JavaScript ligado.</p></noscript>
+
+  <!-- Ordem importa: cada módulo usa os anteriores. Sem bibliotecas externas. -->
+  <script src="js/00c-ferr-dentro.js"></script>
+  <script src="js/00-core.js"></script>
+  <script src="js/04-conta.js"></script>
+  <script src="js/10-fs.js"></script>
+  <script src="js/20-zip.js"></script>
+  <script src="js/30-highlight.js"></script>
+  <script src="js/40-editor.js"></script>
+  <script src="js/50-tree.js"></script>
+  <script src="js/60-preview.js"></script>
+  <script src="js/61-tsx.js"></script>
+  <script src="js/70-search.js"></script>
+  <script src="js/80-ai.js"></script>
+  <script src="js/80b-web.js"></script>
+  <script src="js/81-gasto.js"></script>
+  <script src="js/81b-pronto.js"></script>
+  <script src="js/83-voz.js"></script>
+  <script src="js/84-ponte.js"></script>
+  <script src="js/85-checkpoints.js"></script>
+  <script src="js/86-terminal.js"></script>
+  <script src="js/86b-node.js"></script>
+  <script src="js/86h-node-extra.js"></script>
+  <script src="js/86i-node-rodar.js"></script>
+  <script src="js/86c-termux.js"></script>
+  <script src="js/86d-kits.js"></script>
+  <script src="js/86i-comandos-cb.js"></script>
+  <script src="js/86f-pasta-viva.js"></script>
+  <script src="js/86g-saude-pc.js"></script>
+  <script src="js/86h-navegador.js"></script>
+  <script src="js/86g-largura.js"></script>
+  <script src="js/lib/jszip.min.js"></script>
+  <script src="js/lib/picotador/00-base.js"></script>
+  <script src="js/lib/picotador/10-ler.js"></script>
+  <script src="js/lib/picotador/20-projetos.js"></script>
+  <script src="js/lib/picotador/30-mensagens.js"></script>
+  <script src="js/92c-importar.js"></script>
+  <script src="js/91b-publicar.js"></script>
+  <script src="js/86e-atalhos.js"></script>
+  <script src="js/87-links.js"></script>
+  <script src="js/88-inventario.js"></script>
+  <script src="js/89-config.js"></script>
+  <script src="js/89b-cacador.js"></script>
+  <script src="js/90-github.js"></script>
+  <script src="js/91c-projetos-gh.js"></script>
+  <script src="js/91-acoes.js"></script>
+  <script src="js/92-playground.js"></script>
+  <script src="js/93-conversa.js"></script>
+  <script src="js/94-fatiador.js"></script>
+  <script src="js/95-pwa.js"></script>
+  <script src="js/96-apk.js"></script>
+<script src="js/96d-exe-minisk.js"></script>
+<script src="js/96e-exe-python.js"></script>
+  <script src="js/lib/nacl-fast.min.js"></script>
+  <script src="js/lib/selar.js"></script>
+  <script src="js/lib/cofre-arquivo.js"></script>
+  <script src="js/lib/guia-maikon.js"></script>
+  <script src="js/lib/expo-core.js"></script>
+  <script src="js/96b-eas.js"></script>
+  <script src="js/lib/plano-core.js"></script>
+  <script src="js/lib/receita-core.js"></script>
+  <script src="js/96c-preparar.js"></script>
+  <script src="js/97-analise.js"></script>
+<script src="js/97b-cacabug.js"></script>
+<script src="js/97c-modularizar.js"></script>
+<script src="js/97d-faxina.js"></script>
+<script src="js/97f-faxina-pc.js"></script>
+  <script src="js/98-api.js"></script>
+<script src="js/98b-rotas.js"></script>
+<script src="js/98c-montar.js"></script>
+  <script src="js/98d-montar-painel.js"></script>
+  <script src="js/98e-tocar-mudar.js"></script>
+  <script src="js/98f-simular.js"></script>
+<script src="js/87f-cofre-gh.js"></script>
+<script src="js/lib/suas/lista.js"></script>
+<script src="js/98g-tudo.js"></script>
+<script src="js/98h-suas.js"></script>
+<script src="js/lib/oficina-motor.js"></script>
+<script src="js/lib/receitas-prontas.js"></script>
+<script src="js/98i-oficina.js"></script>
+  <script src="js/87-banco.js"></script>
+  <script src="js/87b-esquema.js"></script>
+  <script src="js/lib/banco-kit.js"></script>
+  <script src="js/87e-ligar.js"></script>
+  <script src="js/87c-ferramentas.js"></script>
+  <script src="js/87d-ferr-projeto.js"></script>
+  <script src="js/lib/saldo-comum.js"></script>
+  <script src="js/lib/voz-conversa.js"></script>
+  <script src="js/81c-saldo-voz.js"></script>
+  <script src="js/99-app.js"></script>
+<script>window.TEMA_APP = { id: 'minisk', barra: '#top', padrao: 'escuro', classe: 'icon-btn', antesDe: '#top-dir', cores: {
+  escuro: null,
+  claro: { '--bg': '#f5f7fb', '--bg2': '#ffffff', '--bg3': '#eef2f8', '--line': '#d2dae7', '--line2': '#b9c4d6', '--tx': '#17202f', '--mut': '#58657c', '--acc': '#2563eb', '--acc2': '#1d4ed8', '--ok': '#15803d', '--warn': '#a15c00', '--bad': '#c0262d' },
+  contraste: { '--bg': '#000000', '--bg2': '#0a0a0a', '--bg3': '#151515', '--line': '#7a7a7a', '--line2': '#a0a0a0', '--tx': '#ffffff', '--mut': '#e0e0e0', '--acc': '#5aaeff', '--acc2': '#2f7fe0', '--ok': '#4dff8f', '--warn': '#ffd33d', '--bad': '#ff7070' },
+  grafite: { '--bg': '#1b1c1f', '--bg2': '#232428', '--bg3': '#2b2d32', '--line': '#3a3d44', '--line2': '#4a4e57', '--tx': '#e4e5e8', '--mut': '#9a9ea8', '--acc': '#7aa2f7', '--acc2': '#5b84e0', '--ok': '#5fcf96', '--warn': '#e6b450', '--bad': '#f2707c' },
+  verde: { '--bg': '#0f1a16', '--bg2': '#15231d', '--bg3': '#1b2c25', '--line': '#284036', '--line2': '#365447', '--tx': '#dcebe3', '--mut': '#8fab9d', '--acc': '#3fbf8a', '--acc2': '#2c9c6e', '--ok': '#5bd69a', '--warn': '#e8c15a', '--bad': '#f07a7a' },
+  noturno: { '--bg': '#16120e', '--bg2': '#1e1813', '--bg3': '#271f18', '--line': '#3a2f24', '--line2': '#4d3f30', '--tx': '#eadcc8', '--mut': '#a8957c', '--acc': '#e0a050', '--acc2': '#c4853a', '--ok': '#9ccc65', '--warn': '#ffcc66', '--bad': '#ef8a7a' },
+  cinza: { '--bg': '#e6e8eb', '--bg2': '#f1f2f4', '--bg3': '#dcdfe3', '--line': '#c3c8cf', '--line2': '#aab1bb', '--tx': '#1c2128', '--mut': '#545d6a', '--acc': '#2457c5', '--acc2': '#1c46a3', '--ok': '#17723a', '--warn': '#965500', '--bad': '#b3242e' },
+  papel: { '--bg': '#f2e9d6', '--bg2': '#fbf5e7', '--bg3': '#eee1c4', '--line': '#d6c5a2', '--line2': '#c2ad84', '--tx': '#2a2115', '--mut': '#67563c', '--acc': '#8a5514', '--acc2': '#6f430e', '--ok': '#3d6a28', '--warn': '#9a5600', '--bad': '#9b2c2c' } },
+  extra: (function () { const c = '.t-com{color:#6a737d!important}.t-str{color:#22863a!important}.t-num{color:#b05a00!important}.t-kw{color:#6f42c1!important}.t-lit{color:#c2185b!important}.t-fn{color:#005cc5!important}.t-tag{color:#c62828!important}.t-attr{color:#8a5a00!important}.ed-gutter{color:#7a869a!important}.pill{background:#e3ebfa!important;color:#1d4ed8!important}.btn.danger{background:#fde8ea!important;border-color:#e3a2aa!important;color:#9b1c2c!important}.l-html{color:#c2410c!important}.l-css{color:#1d4ed8!important}.l-js{color:#a16207!important}.l-json{color:#4d7c0f!important}.l-py{color:#1e40af!important}.l-md,.l-text{color:#475569!important}.l-yaml{color:#b91c1c!important}.l-sh{color:#15803d!important}.l-sql{color:#7e22ce!important}.ic-dir{color:#a16207!important}.pop-item.danger{color:#b91c1c!important}'; const claro2 = c + '#top .rolar{background:var(--bg3)!important;color:var(--tx)!important}.icon-btn.on,.node.sel{background:rgba(37,99,235,.15)!important}.msg.user{background:#dbe6fb!important;color:var(--tx)!important}.msg.error{background:#fde8ea!important;color:#9b1c2c!important}.warn-box{background:#fff3cd!important;color:#6b4a00!important}.pill.ok{background:#dff3e7!important;color:#17723a!important}.pill.warn{background:#fff3cd!important;color:#7a5200!important}.ai-voz-status{background:#e3ebfa!important;color:#1d4ed8!important}.pv-err{background:#fde8ea!important;color:#9b1c2c!important}.gate{background:var(--bg)!important}';
+    const escuro2 = '#top .rolar{background:var(--bg3)!important;color:var(--tx)!important}';
+    return { claro: claro2, papel: claro2, cinza: claro2, grafite: escuro2, verde: escuro2, noturno: escuro2 }; })() };</script>
+<script src="js/tema.js"></script>
+</body>
+</html>
